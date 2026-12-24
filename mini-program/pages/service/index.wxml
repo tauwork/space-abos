@@ -1,0 +1,15 @@
+<view class="card"><view class="title">服务</view><view class="muted">一期可查看并提交申请，不做佣金结算。</view></view>
+<view class="card" wx:for="{{services}}" wx:key="id">
+  <view>{{item.name}}</view>
+  <view class="muted">{{item.summary}}</view>
+  <button size="mini" bindtap="apply" data-index="{{index}}">提交申请</button>
+</view>
+<view class="card" wx:for="{{policies}}" wx:key="id">
+  <view>{{item.title}}</view>
+  <view class="muted">{{item.summary}}</view>
+</view>
+<view class="card">
+  <view class="title">园区介绍与看房</view>
+  <view wx:for="{{listings}}" wx:key="id">{{item.name}} · {{item.leasable_area}}㎡</view>
+  <button class="btn" bindtap="viewing">预约看房</button>
+</view>

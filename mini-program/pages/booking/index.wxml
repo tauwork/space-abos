@@ -1,0 +1,13 @@
+<view class="card">
+  <view class="title">预定</view>
+  <view class="muted">价格来自后台。提交后待园区确认，本期不拉起支付。</view>
+  <button size="mini" bindtap="pick" data-type="meeting">会议室</button>
+  <button size="mini" bindtap="pick" data-type="desk">工位</button>
+  <button size="mini" bindtap="pick" data-type="studio">直播间</button>
+</view>
+<view class="card" wx:for="{{rows}}" wx:key="id">
+  <view class="title">{{item.name}}</view>
+  <view class="muted">{{item.location_text}} · {{item.price_amount}} 元 / {{item.price_unit}}</view>
+  <view class="muted">{{item.equip_text}}</view>
+  <button class="btn" bindtap="book" data-index="{{index}}">预定</button>
+</view>

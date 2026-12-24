@@ -1,0 +1,8 @@
+{
+  "description": "商办资产用户端小程序",
+  "packOptions": { "ignore": [] },
+  "setting": { "urlCheck": false, "es6": true },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "space-abos"
+}

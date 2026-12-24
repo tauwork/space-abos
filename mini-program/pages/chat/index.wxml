@@ -1,0 +1,11 @@
+<view class="card" wx:for="{{messages}}" wx:key="index">
+  <view class="muted">{{item.role === 'user' ? '我' : '助手'}}</view>
+  <view>{{item.content}}</view>
+  <view wx:for="{{item.cards}}" wx:for-item="card" wx:key="id" class="muted">{{card.name || card.title}}</view>
+  <button wx:if="{{item.draft_id}}" size="mini" bindtap="confirm" data-id="{{item.draft_id}}">确认提交</button>
+</view>
+<view class="card">
+  <input placeholder="说说你想办的事" value="{{text}}" bindinput="onInput" />
+  <button class="btn" bindtap="sendTap">发送</button>
+  <button bindtap="handoff">转园区管家</button>
+</view>

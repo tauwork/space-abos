@@ -1,0 +1,11 @@
+<view class="card">
+  <view class="title">我的</view>
+  <view class="muted">合同和账单仅在企业绑定审核通过后显示。本期无钱包。</view>
+  <button class="btn" bindtap="repair">提交报修</button>
+</view>
+<view class="card" wx:for="{{orders}}" wx:key="id" bindtap="open" data-id="{{item.id}}">
+  <view>{{item.name}} · {{item.status}}</view>
+  <view class="muted">{{item.order_no}}</view>
+</view>
+<view class="card" wx:for="{{works}}" wx:key="id">工单 {{item.title}} · {{item.status}}</view>
+<view class="card" wx:for="{{bills}}" wx:key="id">账单 {{item.bill_no}} · {{item.status}}</view>
