@@ -1,7 +1,7 @@
 <template>
   <div class="page">
-    <h2>经营概览</h2>
-    <p class="muted">当前为示例数据。出租率只按空间状态汇总，正式口径待 A2 确认。</p>
+    <h2>{{ data?.park_name || '经营概览' }} · 经营概览</h2>
+    <p class="muted">当前为前海大厦模拟数据。出租率只按空间状态汇总，正式口径待 A2 确认。</p>
     <el-row :gutter="12" v-if="data">
       <el-col :span="6" v-for="item in cards" :key="item.label">
         <el-card><div class="muted">{{ item.label }}</div><div class="num">{{ item.value }}</div></el-card>

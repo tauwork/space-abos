@@ -157,6 +157,7 @@ def mp_home(db: Session = Depends(get_db), user: MpUser | None = Depends(optiona
         orders = db.query(BookingOrder).filter(BookingOrder.mp_user_id == user.id).order_by(BookingOrder.id.desc()).limit(3).all()
     return ok({
         "park_name": park.name if park else "",
+        "address": park.address if park else "",
         "intro": park.intro if park else "",
         "sample_data": True,
         "recent_orders": [_order_out(db, row) for row in orders],
@@ -486,6 +487,7 @@ def overview(db: Session = Depends(get_db), user: AdminUser = Depends(current_ad
         "pending_bookings": db.query(BookingOrder).filter(BookingOrder.status == "pending_confirm").count(),
         "open_work_orders": db.query(WorkOrder).filter(WorkOrder.status != "closed").count(),
         "unpaid_bills": unpaid,
+        "park_name": (db.query(Park).first().name if db.query(Park).first() else ""),
         "sample_data": True,
     })
 

@@ -54,7 +54,7 @@
       const view = document.getElementById('view')
       if (state.tab === 'ai') {
         const home = await api('/api/mp/v1/home')
-        view.innerHTML = `<div class="hero"><b>${home.park_name} · 客户助手</b><div>说出需求，确认前不会下单</div><div class="muted" style="color:#d7e6ea">示例数据，非正式园区档案</div></div>` +
+        view.innerHTML = `<div class="hero"><b>${home.park_name} · 客户助手</b><div>${home.address || ''}</div><div>说出需求，确认前不会下单</div><div class="muted" style="color:#d7e6ea">模拟数据，非正式运营台账</div></div>` +
           home.questions.map((q) => `<div class="card"><div class="muted">${q.group}</div><div>${q.text}</div><button data-q="${q.text}">去问问</button></div>`).join('')
         view.querySelectorAll('button[data-q]').forEach((btn) => btn.onclick = () => ask(btn.dataset.q))
       }
