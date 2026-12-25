@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings
 
 
@@ -14,7 +16,7 @@ class Settings(BaseSettings):
     llm_model: str = ""
 
     class Config:
-        env_file = ".env"
+        env_file = Path(__file__).resolve().parents[1] / ".env"
         extra = "ignore"
 
 
