@@ -1,8 +1,34 @@
 {
-  "description": "商办资产用户端小程序",
-  "packOptions": { "ignore": [] },
-  "setting": { "urlCheck": false, "es6": true },
+  "description": "前海大厦用户端小程序",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "minified": false,
+    "postcss": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
   "compileType": "miniprogram",
-  "appid": "touristappid",
-  "projectname": "space-abos"
+  "appid": "wx4ee6a3b3a2e2606a",
+  "projectname": "space-abos",
+  "libVersion": "latest"
 }

@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     jwt_expire_minutes: int = 720
     upload_dir: str = "uploads"
     dev_auth: bool = True
-    wechat_appid: str = ""
+    wechat_appid: str = "wx4ee6a3b3a2e2606a"
     wechat_secret: str = ""
     llm_base_url: str = ""
     llm_api_key: str = ""

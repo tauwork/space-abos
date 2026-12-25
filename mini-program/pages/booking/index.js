@@ -3,7 +3,11 @@ Page({
   data: { type: 'meeting', rows: [] },
   onShow() { this.load('meeting') },
   load(type) {
-    request(`/api/mp/v1/booking/resources?resource_type=${type}`).then((rows) => this.setData({ type, rows }))
+    const units = { hour: '小时', day: '天', month: '月', session: '场' }
+    request(`/api/mp/v1/booking/resources?resource_type=${type}`).then((rows) => {
+      rows.forEach((row) => { row.price_unit = units[row.price_unit] || row.price_unit })
+      this.setData({ type, rows })
+    })
   },
   pick(e) { this.load(e.currentTarget.dataset.type) },
   async book(e) {

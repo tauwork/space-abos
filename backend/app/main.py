@@ -138,6 +138,8 @@ def mp_login(body: WxLoginIn, db: Session = Depends(get_db)):
             raise HTTPException(401, "微信登录失败")
     elif settings.dev_auth and body.code.startswith("dev:"):
         openid = body.code[4:] or "dev-user"
+    elif settings.wechat_appid and not settings.wechat_secret and not body.code.startswith("dev:"):
+        raise HTTPException(401, "已配置小程序 App ID，但未配置 App Secret，无法完成微信登录")
     else:
         raise HTTPException(401, "未配置微信登录，且未开启开发登录")
     user = db.query(MpUser).filter(MpUser.openid == openid).first()

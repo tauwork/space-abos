@@ -18,27 +18,38 @@ function request(path, options = {}) {
   })
 }
 
+function exchange(code, nickname) {
+  const app = getApp()
+  return request('/api/mp/v1/auth/wechat-login', {
+    method: 'POST',
+    data: { code, nickname },
+  }).then((data) => {
+    app.globalData.token = data.access_token
+    return data
+  })
+}
+
 function login() {
   const app = getApp()
   if (app.globalData.token) return Promise.resolve()
   return new Promise((resolve, reject) => {
     wx.login({
       success(loginRes) {
-        const code = loginRes.code ? `dev:${loginRes.code}` : 'dev:local-user'
-        request('/api/mp/v1/auth/wechat-login', { method: 'POST', data: { code, nickname: '示例客户' } })
-          .then((data) => {
-            app.globalData.token = data.access_token
-            resolve(data)
-          })
-          .catch(reject)
+        const code = loginRes.code
+        if (!code) {
+          exchange('dev:local-user', '前海演示客户').then(resolve).catch(reject)
+          return
+        }
+        exchange(code, '前海客户').catch((err) => {
+          // App Secret 未配置时，开发环境回退到开发登录，保证模拟器可继续操作。
+          if (String(err.message || '').indexOf('App Secret') >= 0) {
+            return exchange(`dev:${code}`, '前海演示客户')
+          }
+          throw err
+        }).then(resolve).catch(reject)
       },
       fail() {
-        request('/api/mp/v1/auth/wechat-login', { method: 'POST', data: { code: 'dev:local-user', nickname: '示例客户' } })
-          .then((data) => {
-            app.globalData.token = data.access_token
-            resolve(data)
-          })
-          .catch(reject)
+        exchange('dev:local-user', '前海演示客户').then(resolve).catch(reject)
       },
     })
   })
