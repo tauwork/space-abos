@@ -1,0 +1,14 @@
+<view class="card">
+  <view class="title">{{home.park_name}} · 客户助手</view>
+  <view class="muted">说出需求。结果来自园区数据，确认前不会下单。</view>
+  <view class="muted" wx:if="{{home.sample_data}}">当前为前海大厦模拟数据，非正式运营台账。</view>
+</view>
+<view class="card" wx:for="{{home.questions}}" wx:key="text" bindtap="ask" data-q="{{item.text}}">
+  <view class="muted">{{item.group}}</view>
+  <view>{{item.text}}</view>
+</view>
+<view class="card">
+  <button class="btn" bindtap="go" data-url="/pages/booking/index">订会议室</button>
+  <button bindtap="go" data-url="/pages/service/index">政策与服务</button>
+</view>
+<view class="card" wx:if="{{error}}">{{error}}</view>

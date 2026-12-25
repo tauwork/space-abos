@@ -1,0 +1,5 @@
+:root { font-family: "PingFang SC", "Noto Sans SC", sans-serif; color: #1f2a37; background: #f4f7fb; }
+body { margin: 0; }
+#app { min-height: 100vh; }
+.page { padding: 20px; }
+.muted { color: #6b7280; font-size: 13px; }

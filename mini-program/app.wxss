@@ -1,0 +1,5 @@
+page { background: #f4f7fb; color: #1f2a37; font-size: 28rpx; }
+.card { background: #fff; margin: 20rpx; padding: 24rpx; border-radius: 16rpx; }
+.muted { color: #6b7280; font-size: 24rpx; }
+.btn { background: #0f6e6b; color: #fff; margin-top: 16rpx; }
+.title { font-size: 34rpx; font-weight: 700; }

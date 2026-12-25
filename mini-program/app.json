@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/ai/index",
+    "pages/booking/index",
+    "pages/service/index",
+    "pages/mine/index",
+    "pages/chat/index",
+    "pages/order/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "前海大厦",
+    "navigationBarBackgroundColor": "#0f3d4c",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f7fb"
+  },
+  "tabBar": {
+    "color": "#6b7280",
+    "selectedColor": "#0f6e6b",
+    "list": [
+      { "pagePath": "pages/ai/index", "text": "AI" },
+      { "pagePath": "pages/booking/index", "text": "预定" },
+      { "pagePath": "pages/service/index", "text": "服务" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

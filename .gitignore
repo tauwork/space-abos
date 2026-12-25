@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+backend/.venv/
+.venv/
+node_modules/
+admin-web/dist/
+uploads/
+*.log
+.env
+backend/.env
+.DS_Store
+mini-program/project.private.config.json
